@@ -1,0 +1,10 @@
+.DS_Store
+_site/
+cv.pdf
+*.aux
+*.log
+*.out
+*.fls
+*.xdv
+*.fdb_latexmk
+*.synctex.gz

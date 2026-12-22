@@ -1,0 +1,115 @@
+% Compile with XeLaTeX
+\documentclass[11pt,letterpaper]{article}
+\usepackage[top=0.7in,bottom=0.7in,left=0.8in,right=0.8in]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{enumitem,titlesec}
+\usepackage[hidelinks,pdftitle={Juyeon (Jacky) Kim, CV},pdfauthor={Juyeon Kim}]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\frenchspacing
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \emergencystretch=2em
+\titleformat{\section}{\normalfont\bfseries}{}{0pt}{\MakeUppercase}[\vspace{-7pt}\rule{\textwidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0.5pt,topsep=1pt,parsep=0pt,label=\textbullet}
+
+% \entry{bold title}{date}   \role{role, place}   \project{project title}
+\newcommand{\entry}[2]{\par\vspace{4pt}\textbf{#1}\hfill #2\par}
+\newcommand{\role}[1]{\textit{#1}\par}
+\newcommand{\project}[1]{\par\vspace{2pt}\textit{#1}\par}
+\newcommand{\poster}[2]{\par\vspace{3pt}\begin{minipage}[t]{0.84\textwidth}\hangindent=1.2em #1\end{minipage}\hfill #2\par}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Juyeon (Jacky) Kim}\\[3pt]
+\href{mailto:kjuye0n@korea.ac.kr}{kjuye0n@korea.ac.kr} \,|\, \href{https://github.com/kweek0pen}{GitHub} \,|\, \href{https://www.linkedin.com/in/juyeon-kim-0b5345385/}{LinkedIn}
+\end{center}
+\vspace{-4pt}
+
+\section{Research Interests}
+Social decision-making, particularly how people evaluate, trust, and are persuaded by AI agents; computational modeling of moral judgment
+
+\section{Education}
+\entry{Korea University}{Seoul, South Korea}
+\textit{B.E. in Computer Science and Engineering \& Brain and Cognitive Science}\hfill Expected Aug. 2027\par
+\entry{University of Toronto}{Toronto, Canada}
+\textit{Study Abroad Program, Faculty of Arts and Science}\hfill Sep. 2025 – Apr. 2026\par
+
+\section{Research Experience}
+\entry{Motivation and Social Cognition Lab (PI: Prof. Jason Plaks)}{Mar. 2026 – Present}
+\role{Research Assistant, University of Toronto}
+\project{Trust decisions toward a simulated AI partner}
+\begin{itemize}
+\item Adapted a lab-based Trust Game into an online Qualtrics study for Prolific, building branching dialogue logic and randomized conditions to simulate an AI partner
+\item Developed an automated testing tool (Python, headless Chromium, macOS scripting) that catches logic errors
+\end{itemize}
+
+\entry{Morality, Affect, and Politics Lab (PI: Prof. Yoel Inbar)}{Mar. 2026 – Present}
+\role{Research Assistant, University of Toronto}
+\project{Testing AI conversation as a political-depolarization intervention}
+\begin{itemize}
+\item Ran pilot tests of whether conversing with an AI partner about a polarized political issue shifts participants toward a less extreme stance; documented failure cases and proposed prompt fixes
+\item Analyzed pilot data on opinion shift, comfort, and identity threat in R
+\end{itemize}
+\project{LLM-automated reproducibility audits \textnormal{(manuscript under review)}}
+\begin{itemize}
+\item Adjudicated LLM-analyst vs. human-auditor discrepancies across 340 reproductions as one of two human coders, evaluating whether an LLM can substitute for a second human auditor
+\end{itemize}
+
+\entry{Department of Applied Psychology and Human Development (PI: Prof. Kang Lee)}{Jan. 2026 – Present}
+\role{Research Assistant, University of Toronto}
+\begin{itemize}
+\item Prototype development; details available upon request
+\end{itemize}
+
+\entry{Computational Clinical Science Lab (PI: Prof. Woo-Young Ahn)}{Jun. 2025 – Aug. 2025}
+\role{Summer Research Intern, Seoul National University}
+\project{Diagnosing alcohol-use risk from spontaneous thought (FAST)}
+\begin{itemize}
+\item Preprocessed free-association task data in Python and reproduced a published transition-diagram analysis (valence, self-relevance, alcohol-relevance)
+\item Performed dimensionality reduction and correlation analyses across psychological measures
+\end{itemize}
+\project{Nicotine-craving neurofeedback pilot (DecNef)}
+\begin{itemize}
+\item Designed a PsychoPy fMRI task presenting smoking-related and neutral images for decoder training; diagnosed frame-timing and scanner-trigger synchronization issues during a pilot scan
+\item Developed a decoder, including a neural network classifier, to classify craving-related brain activity
+\end{itemize}
+
+\entry{Laboratory of Social Decision Neuroscience (PI: Prof. Hackjin Kim)}{Mar. 2025 – Aug. 2025}
+\role{Undergraduate Research Assistant, Korea University}
+\project{Emotion dynamics modeling}
+\begin{itemize}
+\item Built an R pipeline that converts two weeks of valence-arousal ratings (60 participants) into positive, neutral, and negative states and state-transition probabilities
+\item Clustered each participant's ratings with k-means, extracted centroid and spread features, and screened them against personality scales
+\end{itemize}
+
+\section{Poster Presentations}
+\poster{\textbf{Kim, J.}, Inbar, Y., \& Tannenbaum, D. (2027, February 13). \textit{Automating reproducibility checks using large language models}. Society for Personality and Social Psychology Annual Convention, Philadelphia, PA, United States. (To be presented)}{Feb. 2027}
+\poster{Jung, Y., \textbf{Kim, J.}, Lee, S., Song, J., \& Yoo, S. (2025, June). \textit{Why I am right and you are wrong}. Korea University, Hana Square, Seoul, South Korea.}{Jun. 2025}
+\poster{\textbf{Kim, J.}, Lee, J., Lee, Y., Nam, Y., \& Bae, N. (2024, December). \textit{The mechanisms and treatment of amnesia and PTSD: Through kinase and HPA axis}. Korea University, SK Future Hall, Seoul, South Korea.}{Dec. 2024}
+
+\section{Skills}
+\textbf{Programming Languages:} Python, C, R, MATLAB, SQL, JavaScript\par
+\textbf{Research Tools \& Platforms:} Qualtrics, Playwright, PsychoPy, Gradio, Git/GitHub\par
+\textbf{Statistical \& Computational Methods:} t-test, regression analysis, VAR modeling, MDP/RL modeling, fMRI QC\par
+\textbf{Languages:} Korean (Native), English (Fluent; IELTS Academic 8.5)
+
+\section{Extracurricular Activities \& Leadership}
+\entry{Member, Korea University Debate Club (Kogito)}{Mar. 2025 – Present}
+\begin{itemize}\item Drafted discussion prompts; actively participated in debates and gave feedback\end{itemize}
+\entry{Founder \& Head of MoLU, Korea University Neuroscience Club (NewLearn)}{Apr. 2024 – Present}
+\begin{itemize}\item Founded an undergraduate Algorithms and Deep Learning study group\end{itemize}
+\entry{Volunteer Lecturer, Neuroscience Summer Program}{Jul. 2024 – Sep. 2024}
+\begin{itemize}\item Lectured on psychopathy to 40 high school students across three schools\end{itemize}
+\entry{Executive \& Director, Korea University Musical Club (Soulmate)}{Mar. 2023 – Feb. 2024}
+\begin{itemize}\item Advanced to the finals of the 1st Korean College Theater Festival, the only non-theater-major team to do so\end{itemize}
+\entry{Executive Member, Neurocriminology Club (NCS)}{Mar. 2022 – May 2022, Mar. 2023 – Feb. 2024}
+\begin{itemize}\item Designed curriculum and gave lectures on various topics of neurocriminology\end{itemize}
+
+\section{Scholarships \& Awards}
+\textbf{1st Place}, National Undergraduate Cognitive Science Symposium SYNAPSE\hfill Aug. 2025\par
+\textbf{Best Rookie Speaker Award}, Kogito, Korea University\hfill Spring 2025\par
+\textbf{Korea University Special Scholarship} (US\$1,000 total)\hfill Fall 2023, Fall 2024, Spring 2025\par
+\textbf{Essor Scholarship B}, Korea University (50\% tuition)\hfill Fall 2023
+\end{document}

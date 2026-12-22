@@ -1,8 +1,8 @@
 /* Two small moments: the plane on the Home map, and the live chats.
-   Without JavaScript, or with "reduce motion" on, everything simply shows in its finished state. */
+   Without JavaScript, everything simply shows in its finished state.
+   With "reduce motion" on, nothing plays by itself, but the plane is there and flies when clicked. */
 (() => {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  if (calm.matches || !('IntersectionObserver' in window)) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const whenSeen = (el, run) => new IntersectionObserver((es, o) => {
     if (es.some(e => e.isIntersecting)) { o.disconnect(); run(); }
@@ -17,7 +17,7 @@
   const route = document.getElementById('route');
   if (route) {
     const panel = route.closest('.pic'), plane = document.getElementById('plane');
-    const len = route.getTotalLength(); let there = false;
+    const len = route.getTotalLength(); let there = calm, flying = false;
     const place = (t, back) => {                       // t: 0 = Seoul, 1 = Toronto
       const s = Math.min(.95, Math.max(.05, t));         // stop just short of the city names
       const p = route.getPointAtLength(len * s);
@@ -28,21 +28,30 @@
     };
     route.style.strokeDasharray = len;
     document.getElementById('route-faint').style.opacity = 1;
-    plane.style.opacity = 1; place(0, false);
+    const rest = () => {                               // turn around, keep the line
+      place(there ? 1 : 0, there); route.style.strokeDashoffset = 0; plane.classList.add('ready');
+      plane.setAttribute('aria-label', there ? 'Fly back to Seoul' : 'Fly to Toronto');
+    };
     const fly = () => {
-      const back = there, start = performance.now(), ms = 3200; button.hidden = true;
+      if (flying) return;
+      flying = true; plane.classList.remove('ready');
+      const back = there, start = performance.now(), ms = 3200;
       requestAnimationFrame(function step(now) {
         const x = Math.min(1, Math.max(0, (now - start) / ms)), e = x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2;
         place(back ? 1 - e : e, back);
         if (x < 1) return requestAnimationFrame(step);
-        there = !back; button.textContent = there ? 'Fly back to Seoul' : 'Fly to Toronto'; button.hidden = false;
+        there = !back; flying = false; rest();
       });
     };
-    const button = addButton(panel, 'Fly back to Seoul', fly);
-    whenSeen(panel, () => setTimeout(fly, 300));
+    plane.setAttribute('role', 'button'); plane.setAttribute('tabindex', '0');
+    plane.onclick = fly;
+    plane.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fly(); } };
+    rest();
+    if (!calm) { route.style.strokeDashoffset = len; whenSeen(panel, () => setTimeout(fly, 300)); }
   }
 
   // Chats
+  if (calm) return;
   document.querySelectorAll('.phones').forEach(panel => {
     const phones = [...panel.querySelectorAll('.ph')].map(ph => ({
       ph, field: ph.querySelector('.bar span'),

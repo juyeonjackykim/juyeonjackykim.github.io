@@ -80,7 +80,7 @@ footer .ln{display:flex;gap:32px;margin-top:70px}
 .hm{position:absolute;bottom:12px;left:137px;width:144px;height:5px;border-radius:3px;background:#111}
 
 @media(max-width:1180px){:root{--big:64px;--mid:32px;--col:280px;--gap:160px}
-.study section{grid-template-columns:260px 1fr}.study li{flex-wrap:wrap;gap:0 24px}.phones{gap:48px}.ip{zoom:.8}h1{margin-top:74px}}
+.study section{grid-template-columns:300px 1fr}.study li{flex-wrap:wrap;gap:0 24px}.phones{gap:48px}.ip{zoom:.8}h1{margin-top:74px}}
 @media(max-width:760px){:root{--big:44px;--mid:27px;--small:17px;--pad:20px;--gap:110px}
 .top,.cap,.lst,footer,.study section{grid-template-columns:minmax(0,1fr)}
 .top{padding:22px var(--pad) 72px}.name{margin-bottom:26px}h1{margin-top:52px}
